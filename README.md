@@ -10,19 +10,48 @@ A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that migra
 - Supports **full migration** or **dual-build overlay** mode (Gradle alongside Maven)
 - Provides reference guides for profiles, multi-module patterns, plugin mappings, and common gotchas
 
-## Installation
+## Install
 
-Add this skill to your Claude Code configuration:
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
 
-```bash
-claude skill add --url https://github.com/adityamparikh/maven-to-gradle
-```
+### One command, any agent (recommended)
 
-Or clone and install locally:
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
 
 ```bash
-git clone https://github.com/adityamparikh/maven-to-gradle.git ~/.claude/skills/maven-to-gradle
+npx skills add adityamparikh/maven-to-gradle -g
 ```
+
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
+
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/maven-to-gradle ~/.agents/skills/maven-to-gradle
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/maven-to-gradle ~/.claude/skills/maven-to-gradle
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/maven-to-gradle ~/.kiro/skills/maven-to-gradle
+```
+
+For a single project, clone into the project's `.agents/skills/maven-to-gradle` folder (or `.claude/skills/maven-to-gradle` for Claude Code). Update with `git -C ~/.agents/skills/maven-to-gradle pull`. Keep the folder named `maven-to-gradle`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/maven-to-gradle
+/plugin install maven-to-gradle@maven-to-gradle
+```
+
+Installed as a plugin, the skill is namespaced as `/maven-to-gradle:maven-to-gradle`.
 
 ## Usage
 

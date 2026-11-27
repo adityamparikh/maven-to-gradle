@@ -1,0 +1,20 @@
+{
+  "name": "maven-to-gradle",
+  "owner": {
+    "name": "Aditya Parikh",
+    "url": "https://github.com/adityamparikh"
+  },
+  "metadata": {
+    "description": "Claude Code skill for migrating Maven projects to Gradle Kotlin DSL with version catalogs"
+  },
+  "plugins": [
+    {
+      "name": "maven-to-gradle",
+      "source": "./",
+      "description": "Claude Code skill for migrating Maven projects to Gradle Kotlin DSL with version catalogs",
+      "homepage": "https://github.com/adityamparikh/maven-to-gradle",
+      "repository": "https://github.com/adityamparikh/maven-to-gradle",
+      "license": "Apache-2.0"
+    }
+  ]
+}
